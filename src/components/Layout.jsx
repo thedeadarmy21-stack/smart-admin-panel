@@ -12,13 +12,17 @@ const Layout = ({ children }) => {
   const [isDark, setIsDark] = useState(localStorage.getItem('theme') === 'dark');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // 🚀 NAYA: Theme Change par Meta Tag bhi update karo
   useEffect(() => {
+    const metaTag = document.querySelector('meta[name="theme-color"]');
     if (isDark) {
       document.documentElement.classList.add('dark');
       localStorage.setItem('theme', 'dark');
+      if (metaTag) metaTag.setAttribute('content', '#0a0a0a');
     } else {
       document.documentElement.classList.remove('dark');
       localStorage.setItem('theme', 'light');
+      if (metaTag) metaTag.setAttribute('content', '#ffffff');
     }
   }, [isDark]);
 
