@@ -12,17 +12,29 @@ const Layout = ({ children }) => {
   const [isDark, setIsDark] = useState(localStorage.getItem('theme') === 'dark');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // 🚀 NAYA: Theme Change par Meta Tag bhi update karo
+  // 🚀 Theme & Sidebar ke hisaab se Status Bar ka color change karo
   useEffect(() => {
     const metaTag = document.querySelector('meta[name="theme-color"]');
+    if (isMobileMenuOpen) {
+      // Jab menu khula ho, toh status bar black ho jaye
+      if (metaTag) metaTag.setAttribute('content', '#000000');
+    } else {
+      // Warna theme ke hisaab se
+      if (isDark) {
+        if (metaTag) metaTag.setAttribute('content', '#0a0a0a');
+      } else {
+        if (metaTag) metaTag.setAttribute('content', '#ffffff');
+      }
+    }
+  }, [isDark, isMobileMenuOpen]);
+
+  useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add('dark');
       localStorage.setItem('theme', 'dark');
-      if (metaTag) metaTag.setAttribute('content', '#0a0a0a');
     } else {
       document.documentElement.classList.remove('dark');
       localStorage.setItem('theme', 'light');
-      if (metaTag) metaTag.setAttribute('content', '#ffffff');
     }
   }, [isDark]);
 
@@ -69,6 +81,7 @@ const Layout = ({ children }) => {
       className="flex h-screen transition-colors duration-300 overflow-hidden"
     >
       
+      {/* Mobile Overlay */}
       {isMobileMenuOpen && (
         <div 
           className="fixed inset-0 bg-black/70 z-30 md:hidden backdrop-blur-sm transition-opacity"
@@ -76,9 +89,13 @@ const Layout = ({ children }) => {
         ></div>
       )}
 
-      {/* 🚀 Premium Sidebar - Pure Black */}
+      {/* 🚀 Premium Sidebar - Full Height Fixed */}
       <aside 
-        style={{ backgroundColor: '#000000', borderRight: '1px solid #000000' }}
+        style={{ 
+          backgroundColor: '#000000', 
+          borderRight: '1px solid #000000',
+          paddingTop: 'env(safe-area-inset-top)' // 🚀 Notch ke liye padding
+        }}
         className={`fixed inset-y-0 left-0 z-40 w-64 text-white flex flex-col shadow-none transition-all duration-300 ease-in-out md:relative md:translate-x-0 ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
         
