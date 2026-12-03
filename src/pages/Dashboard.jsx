@@ -135,13 +135,23 @@ const Dashboard = () => {
         </button>
       </div>
 
-      {/* SECURITY MODAL (Guaranteed Blur) */}
+      {/* SECURITY MODAL (Guaranteed Blur with Inline Style) */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          {/* 🚀 Blurred Dark Overlay Class */}
-          <div className="absolute inset-0 modal-blur-bg" onClick={closeModal}></div>
+          {/* 🚀 Blurred Dark Overlay with Inline Style */}
+          <div 
+            style={{ 
+              position: 'fixed', 
+              inset: 0, 
+              backgroundColor: 'rgba(0, 0, 0, 0.7)', 
+              backdropFilter: 'blur(10px)', 
+              WebkitBackdropFilter: 'blur(10px)',
+              zIndex: 40
+            }} 
+            onClick={closeModal}
+          ></div>
           
-          <div className="relative bg-white dark:bg-[#121212] rounded-3xl shadow-2xl w-full max-w-md border border-slate-200 dark:border-red-900/30 overflow-hidden max-h-[90vh] overflow-y-auto z-10 animate-pop">
+          <div className="relative bg-white dark:bg-[#121212] rounded-3xl shadow-2xl w-full max-w-md border border-slate-200 dark:border-red-900/30 overflow-hidden max-h-[90vh] overflow-y-auto z-50 animate-pop">
             
             <div className="p-5 md:p-6 bg-slate-50 dark:bg-[#0a0a0a] border-b border-slate-200 dark:border-red-900/30 flex items-center gap-3">
               <div className="h-10 w-10 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center text-red-600 dark:text-red-500">
