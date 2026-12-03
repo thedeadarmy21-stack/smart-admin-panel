@@ -119,7 +119,7 @@ const Dashboard = () => {
   return (
     <div style={{ backgroundColor: 'transparent' }} className="space-y-4 md:space-y-8 animate-pop relative">
       
-          {/* WELCOME BANNER (Premium & Clear Text) */}
+      {/* WELCOME BANNER (Premium & Clear Text) */}
       <div className="bg-gradient-to-r from-[#3a0505] via-[#7a0a0a] to-[#b91c1c] p-5 md:p-8 rounded-2xl md:rounded-3xl shadow-lg text-white relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border border-red-500/30">
         <div className="relative z-10 w-full md:w-auto">
           <h3 className="text-xl md:text-3xl font-black mb-2 md:mb-3 tracking-tight text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
@@ -135,10 +135,13 @@ const Dashboard = () => {
         </button>
       </div>
 
-      {/* SECURITY MODAL (Mobile Optimized) */}
+      {/* SECURITY MODAL (Dark Blur Background) */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-[#121212] rounded-3xl shadow-2xl w-full max-w-md border border-slate-200 dark:border-red-900/30 overflow-hidden max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          {/* 🚀 Blurred Dark Overlay */}
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-md" onClick={closeModal}></div>
+          
+          <div className="relative bg-white dark:bg-[#121212] rounded-3xl shadow-2xl w-full max-w-md border border-slate-200 dark:border-red-900/30 overflow-hidden max-h-[90vh] overflow-y-auto z-10 animate-pop">
             
             <div className="p-5 md:p-6 bg-slate-50 dark:bg-[#0a0a0a] border-b border-slate-200 dark:border-red-900/30 flex items-center gap-3">
               <div className="h-10 w-10 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center text-red-600 dark:text-red-500">
@@ -384,7 +387,7 @@ const Dashboard = () => {
             </p>
           ) : lowAttendance.length === 0 ? (
             <div className="col-span-full flex flex-col items-center justify-center py-6 md:py-8 bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl border border-emerald-100 dark:border-emerald-900/30">
-              <span className="text-2xl md:text-3xl mb-2">saRKar</span>
+              <span className="text-2xl md:text-3xl mb-2">sarkar</span>
               <p className="text-emerald-700 dark:text-emerald-400 text-xs md:text-base font-bold text-center px-4">
                 Excellent! No students found with low attendance.
               </p>

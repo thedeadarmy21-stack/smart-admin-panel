@@ -163,3 +163,12 @@ header {
 .dark ::-webkit-scrollbar-track { background: #0a0a0a; }
 .dark ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; border: 2px solid #0a0a0a; }
 .dark ::-webkit-scrollbar-thumb:hover { background: #991b1b; }
+
+/* ========================================================
+   🚀 GLOBAL RED SPINNER (Har jagah Red Circle)
+   ======================================================== */
+.animate-spin {
+  border-color: #3f3f46 !important; /* Dark Grey track */
+  border-top-color: #b91c1c !important; /* Royal Red spinner */
+  border-right-color: #b91c1c !important;
+}
