@@ -119,7 +119,7 @@ const Dashboard = () => {
   return (
     <div style={{ backgroundColor: 'transparent' }} className="space-y-4 md:space-y-8 animate-pop relative">
       
-      {/* WELCOME BANNER (Premium & Clear Text) */}
+      {/* WELCOME BANNER */}
       <div className="bg-gradient-to-r from-[#3a0505] via-[#7a0a0a] to-[#b91c1c] p-5 md:p-8 rounded-2xl md:rounded-3xl shadow-lg text-white relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border border-red-500/30">
         <div className="relative z-10 w-full md:w-auto">
           <h3 className="text-xl md:text-3xl font-black mb-2 md:mb-3 tracking-tight text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
@@ -135,11 +135,11 @@ const Dashboard = () => {
         </button>
       </div>
 
-      {/* SECURITY MODAL (Dark Blur Background) */}
+      {/* SECURITY MODAL (Guaranteed Blur) */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          {/* 🚀 Blurred Dark Overlay */}
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-md" onClick={closeModal}></div>
+          {/* 🚀 Blurred Dark Overlay Class */}
+          <div className="absolute inset-0 modal-blur-bg" onClick={closeModal}></div>
           
           <div className="relative bg-white dark:bg-[#121212] rounded-3xl shadow-2xl w-full max-w-md border border-slate-200 dark:border-red-900/30 overflow-hidden max-h-[90vh] overflow-y-auto z-10 animate-pop">
             

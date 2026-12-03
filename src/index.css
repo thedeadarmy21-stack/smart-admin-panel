@@ -13,7 +13,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow-x: hidden;
-  background-color: #f8fafc; /* Light Mode Background */
+  background-color: #f8fafc;
 }
 
 #root {
@@ -27,19 +27,35 @@ body {
   font-family: 'Inter', sans-serif;
   color: #1e293b;
   transition: background-color 0.3s ease, color 0.3s ease;
-  /* 🚀 Safe Area Support for iPhone Notch */
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* 🚀 Dark Mode me body ka background (Premium Rich Black) */
 .dark body {
   background-color: #0a0a0a; 
   color: #f8fafc;
 }
 
 /* ========================================================
-   🚀 1. REMOVE ALL BUTTON SHADOWS (Blue glow fix)
+   🚀 1. FORCE RED SPINNER (Har jagah Red Circle)
+   ======================================================== */
+.animate-spin {
+  border-color: #3f3f46 !important; 
+  border-top-color: #b91c1c !important; 
+  border-right-color: #b91c1c !important; 
+}
+
+/* ========================================================
+   🚀 2. MODAL BLUR CLASS
+   ======================================================== */
+.modal-blur-bg {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* ========================================================
+   🚀 3. THE PERFECT PROFESSIONAL THEME
    ======================================================== */
 button, 
 a.bg-indigo-600, 
@@ -56,29 +72,6 @@ a.bg-blue-600,
   box-shadow: none !important; 
 }
 
-/* ========================================================
-   🚀 2. FORCE RED SPINNER (Har jagah Red Circle)
-   ======================================================== */
-.animate-spin {
-  border-color: #3f3f46 !important; /* Dark Grey track */
-  border-top-color: #b91c1c !important; /* Royal Red spinner */
-  border-right-color: #b91c1c !important; 
-}
-
-/* ========================================================
-   🚀 3. FORCE SECURITY MODAL BLUR BACKGROUND
-   ======================================================== */
-.fixed.inset-0.bg-black\/80 {
-  background-color: rgba(0, 0, 0, 0.7) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-}
-
-/* ========================================================
-   🚀 4. THE PERFECT PROFESSIONAL THEME
-   ======================================================== */
-
-/* CARDS & BOXES */
 .dark .bg-white, 
 .dark .bg-slate-50, 
 .dark .bg-slate-100, 
@@ -89,13 +82,11 @@ a.bg-blue-600,
   box-shadow: none !important; 
 }
 
-/* LOGIN BOX */
 .dark .max-w-md { 
   background-color: #121212 !important; 
   border: 1px solid #27272a !important;
 }
 
-/* INPUTS */
 .dark input, .dark select, .dark textarea {
   background-color: #0a0a0a !important;
   border-color: #27272a !important; 
@@ -107,18 +98,15 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.2) !important; 
 }
 
-/* BUTTONS */
 .bg-indigo-600, .bg-blue-600 { background-color: #b91c1c !important; } 
 .hover\:bg-indigo-700:hover, .hover\:bg-blue-700:hover { background-color: #991b1b !important; }
 
-/* HEADERS & GRADIENTS */
 .from-indigo-700, .from-blue-700 { --tw-gradient-from: #7f1d1d !important; }
 .to-purple-800, .to-indigo-800, .to-indigo-600 { --tw-gradient-to: #450a0a !important; }
 .from-blue-600 { --tw-gradient-from: #991b1b !important; }
 .hover\:from-blue-700:hover { --tw-gradient-from: #7f1d1d !important; }
 .hover\:to-indigo-700:hover { --tw-gradient-to: #450a0a !important; }
 
-/* TEXT & HOVER COLORS (Blue to Red) */
 .text-blue-600, 
 .text-indigo-600, 
 .text-blue-700,
@@ -131,9 +119,6 @@ input:focus, select:focus, textarea:focus {
 .hover\:bg-slate-50:hover { background-color: #fef2f2 !important; }
 .dark .hover\:bg-slate-50:hover, .dark .hover\:bg-slate-700:hover { background-color: #1a1a1a !important; }
 
-/* ========================================================
-   🚀 5. SIDEBAR FIX (Pure Pitch Black)
-   ======================================================== */
 aside {
   background-color: #000000 !important;
   border-right: 1px solid #000000 !important;
@@ -150,9 +135,6 @@ aside nav a:hover {
   color: #ffffff !important; 
 }
 
-/* ========================================================
-   HEADER
-   ======================================================== */
 .dark header { 
   background-color: #0a0a0a !important; 
   border-bottom-color: #0a0a0a !important; 
@@ -162,9 +144,7 @@ header {
   border-bottom-color: #e5e7eb !important; 
 }
 
-/* ========================================================
-   Scrollbar Styling
-   ======================================================== */
+/* Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid #ffffff; }
