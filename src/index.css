@@ -57,15 +57,25 @@ a.bg-blue-600,
 }
 
 /* ========================================================
-   🚀 2. RED SPINNER (Blue spinner fix)
+   🚀 2. FORCE RED SPINNER (Har jagah Red Circle)
    ======================================================== */
 .animate-spin {
-  border-color: #3f3f46 !important; 
-  border-top-color: #b91c1c !important; /* Royal Red */
+  border-color: #3f3f46 !important; /* Dark Grey track */
+  border-top-color: #b91c1c !important; /* Royal Red spinner */
+  border-right-color: #b91c1c !important; 
 }
 
 /* ========================================================
-   🚀 3. THE PERFECT PROFESSIONAL THEME
+   🚀 3. FORCE SECURITY MODAL BLUR BACKGROUND
+   ======================================================== */
+.fixed.inset-0.bg-black\/80 {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* ========================================================
+   🚀 4. THE PERFECT PROFESSIONAL THEME
    ======================================================== */
 
 /* CARDS & BOXES */
@@ -122,7 +132,7 @@ input:focus, select:focus, textarea:focus {
 .dark .hover\:bg-slate-50:hover, .dark .hover\:bg-slate-700:hover { background-color: #1a1a1a !important; }
 
 /* ========================================================
-   🚀 4. SIDEBAR FIX (Pure Pitch Black)
+   🚀 5. SIDEBAR FIX (Pure Pitch Black)
    ======================================================== */
 aside {
   background-color: #000000 !important;
@@ -163,12 +173,3 @@ header {
 .dark ::-webkit-scrollbar-track { background: #0a0a0a; }
 .dark ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; border: 2px solid #0a0a0a; }
 .dark ::-webkit-scrollbar-thumb:hover { background: #991b1b; }
-
-/* ========================================================
-   🚀 GLOBAL RED SPINNER (Har jagah Red Circle)
-   ======================================================== */
-.animate-spin {
-  border-color: #3f3f46 !important; /* Dark Grey track */
-  border-top-color: #b91c1c !important; /* Royal Red spinner */
-  border-right-color: #b91c1c !important;
-}
